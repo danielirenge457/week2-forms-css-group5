@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procurement Entry Form</title>
+  <link rel="stylesheet" href="procurement.css">
+
+</head>
+<body>
+<h1>Procurement Entry Form</h1>
+
+<form class="form-container">
+
+  <!-- Supplier Information -->
+  <fieldset>
+    <legend>Supplier Information</legend>
+
+    <label for="supplierName">Supplier Name *</label>
+    <input type="text" id="supplierName" required placeholder="Enter supplier name">
+
+    <label for="supplierContact">Supplier Contact *</label>
+    <input type="tel" id="supplierContact" required placeholder="+256..." pattern="[\d+\- ]{7,}">
+  </fieldset>
+
+  <!-- Purchase Details -->
+  <fieldset>
+    <legend>Purchase Details</legend>
+
+    <label for="purchaseDate">Purchase Date *</label>
+    <input type="date" id="purchaseDate" required>
+
+    <label for="invoiceNumber">Invoice Number *</label>
+    <input type="text" id="invoiceNumber" required placeholder="Invoice number">
+
+    <label for="productName">Product Name *</label>
+    <input type="text" id="productName" required placeholder="Product name">
+
+    <label for="productCategory">Product Category *</label>
+    <select id="productCategory" required>
+      <option value="">Select category</option>
+      <option>Electronics</option>
+      <option>Furniture</option>
+      <option>Stationery</option>
+      <option>Groceries</option>
+      <option>Other</option>
+    </select>
+
+    <label for="quantity">Quantity *</label>
+    <input type="number" id="quantity" min="1" required placeholder="0">
+
+    <label for="unitPrice">Unit Price *</label>
+    <input type="number" id="unitPrice" step="0.01" min="0" required placeholder="0.00">
+
+    <label for="totalAmount">Total Amount</label>
+    <input type="number" id="totalAmount" readonly placeholder="Automatically calculated">
+  </fieldset>
+
+  <!-- Payment Information -->
+  <fieldset>
+    <legend>Payment Information</legend>
+
+    <label>Payment Method *</label>
+    <div class="radio">
+      <label><input type="radio" name="paymentMethod" required> Cash</label>
+      <label><input type="radio" name="paymentMethod" required> Mobile Money</label>
+      <label><input type="radio" name="paymentMethod" required> Bank Transfer</label>
+      <label><input type="radio" name="paymentMethod" required> Credit</label>
+    </div>
+
+    <label>Payment Status *</label>
+    <div class="radio">
+      <label><input type="radio" name="paymentStatus" required> Paid</label>
+      <label><input type="radio" name="paymentStatus" required> Pending</label>
+      <label><input type="radio" name="paymentStatus" required> Partial</label>
+    </div>
+
+    <label for="deliveryDate">Delivery Date *</label>
+    <input type="date" id="deliveryDate" required>
+
+    <label for="notes">Notes / Description</label>
+    <textarea id="notes" rows="3" placeholder="Optional notes..."></textarea>
+
+    <label for="receiptUpload">Receipt Upload</label>
+    <input type="file" id="receiptUpload" accept="image/*">
+  </fieldset>
+
+  <!-- Buttons -->
+  <button type="submit">Submit</button>
+  <button type="reset">Reset</button>
+
+</form>
+
+  <script src="procurement.js" defer></script>
+</body>
+</html>

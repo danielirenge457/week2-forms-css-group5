@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Entry Form</title>
+  <link rel="stylesheet" href="Sales.css">
+</head>
+
+<body>
+
+<h1>Sales Entry Form</h1>
+
+<form class="form-container">
+
+  <!-- Sales Information -->
+  <fieldset>
+    <legend>Sales Information</legend>
+
+    <label for="sales_saleID">Sale ID / Receipt Number</label>
+    <input type="text" id="sales_saleID" value="AUTO-GENERATED" readonly>
+
+    <label for="sales_saleDateTime">Sale Date &amp; Time *</label>
+    <input type="datetime-local" id="sales_saleDateTime" required>
+  </fieldset>
+
+
+  <!-- Customer Information -->
+  <fieldset>
+    <legend>Customer Information</legend>
+
+    <label for="sales_customerName">Customer Name</label>
+    <input type="text" id="sales_customerName" placeholder="Optional">
+
+    <label for="sales_customerPhone">Customer Phone</label>
+    <input type="tel" id="sales_customerPhone" placeholder="+256..." pattern="[\d+\- ]{7,}">
+
+    <label for="sales_customerEmail">Customer Email</label>
+    <input type="email" id="sales_customerEmail" placeholder="Optional">
+
+    <label>Customer Type *</label>
+    <div class="radio">
+      <label><input type="radio" name="customerType" required> Walk-in</label>
+      <label><input type="radio" name="customerType" required> Regular</label>
+      <label><input type="radio" name="customerType" required> Credit Customer</label>
+    </div>
+  </fieldset>
+
+
+  <!-- Product Information -->
+  <fieldset>
+    <legend>Product / Item Information</legend>
+
+    <label for="sales_productName">Product / Item Name *</label>
+    <input type="text" id="sales_productName" required>
+
+    <label for="sales_productCategory">Product Category *</label>
+    <select id="sales_productCategory" required>
+      <option value="">Select category</option>
+      <option>Electronics</option>
+      <option>Furniture</option>
+      <option>Stationery</option>
+      <option>Groceries</option>
+      <option>Other</option>
+    </select>
+
+    <label for="sales_quantitySold">Quantity Sold *</label>
+    <input type="number" id="sales_quantitySold" min="1" required>
+
+    <label for="sales_unitPrice">Unit Price *</label>
+    <input type="number" id="sales_unitPrice" step="0.01" min="0" required>
+
+    <label for="sales_discountPercent">Discount Percentage</label>
+    <input type="number" id="sales_discountPercent" min="0" max="100" placeholder="0 - 100">
+
+    <label for="sales_subTotal">Sub Total</label>
+    <input type="number" id="sales_subTotal" readonly>
+
+    <label for="sales_taxVAT">Tax / VAT</label>
+    <input type="number" id="sales_taxVAT" readonly>
+
+    <label for="sales_totalAmount">Total Amount</label>
+    <input type="number" id="sales_totalAmount" readonly>
+  </fieldset>
+
+
+  <!-- Payment Information -->
+  <fieldset>
+    <legend>Payment Information</legend>
+
+    <label>Payment Method *</label>
+    <div class="radio">
+      <label><input type="radio" name="paymentMethod" required> Cash</label>
+      <label><input type="radio" name="paymentMethod" required> Mobile Money</label>
+      <label><input type="radio" name="paymentMethod" required> Card</label>
+      <label><input type="radio" name="paymentMethod" required> Credit</label>
+    </div>
+
+    <label for="sales_amountPaid">Amount Paid *</label>
+    <input type="number" id="sales_amountPaid" step="0.01" min="0" required>
+
+    <label for="sales_changeBalance">Change / Balance</label>
+    <input type="number" id="sales_changeBalance" readonly>
+
+    <label for="sales_salesPerson">Sales Person</label>
+    <input type="text" id="sales_salesPerson" placeholder="Optional">
+  </fieldset>
+
+
+  <!-- Buttons -->
+  <button type="submit">Submit Sale</button>
+  <button type="reset">Clear Form</button>
+
+</form>
+  <script src="sales.js" defer></script>
+</body>
+</html>
